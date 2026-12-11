@@ -4,14 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WPA Cleanup Kit - guide</title>
-<meta name="claude:search" content="Guide to a portable Windows kit that finds an oversized WPA registry key left by KMS activators, removes the activator, makes backups, cleans the keys from the Windows Recovery Environment and finally deletes everything it created. Numbered steps to tick, commands to copy, a table of messages and a way back. Like a maintenance checklist.">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: calm, maintenance-manual plain, for non-technical people
-   IDEA: a laminated procedure card, numbered steps to tick off
-   PICTURE: the step list itself, with large commands
-   COLOUR and TYPE: black and white plus one mint field; Space Grotesk for titles, Inter for text
-   LAYOUT: one column, section links on top, message table, way back at the bottom */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0f10);--ink:light-dark(#111214,#eef0f2);--mute:light-dark(#555b61,#a4abb2);--line:light-dark(#e3e6e9,#2a2d31);--mint:light-dark(#b8f5d0,#123d2a);--mintink:light-dark(#0b3b25,#b8f5d0);--warn:light-dark(#fff1c2,#3a2f0a);--bad:light-dark(#ffd6d6,#3d1414);--soft:light-dark(#f4f5f6,#16181a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -54,11 +48,11 @@ tr.e td:first-child{background:var(--bad);font-weight:700}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <header class="band"><div class="wrap">
-<h1>WPA Cleanup Kit: from a 2-minute restart to a few seconds</h1>
+<h1>WPA Cleanup Kit: from a restart of several minutes to a few seconds</h1>
 <p>For PCs where an old KMS activator filled the registry key <code>HKLM\SYSTEM\WPA</code> with thousands of entries, so every restart hangs on the loading circle for minutes. The kit finds the problem, removes the activator, makes backups, cleans the keys from the Windows Recovery Environment and finally deletes everything it created.</p>
 <p><b>It does not activate Windows or Office.</b> If a license came from the activator, that product becomes not activated after step 2.</p>
 </div></header>
-<nav class="scroll" aria-label="Sections"><a href="#before">Before you start</a><a href="#steps-s">The 7 steps</a><a href="#messages">Messages in WinRE</a><a href="#back">If something goes wrong</a><a href="#limits">Limits</a></nav>
+<nav class="scroll" aria-label="Sections"><a href="GUIDE_IT.html" lang="it">Italiano</a><a href="#before">Before you start</a><a href="#steps-s">The 7 steps</a><a href="#messages">Messages in WinRE</a><a href="#back">If something goes wrong</a><a href="#limits">Limits</a></nav>
 
 <section class="band soft" id="before"><div class="wrap">
 <h2>Before you start</h2>

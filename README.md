@@ -1,5 +1,7 @@
 # WPA Cleanup Kit: fix the slow Windows restart caused by WPA keys
 
+*Italiano: la guida completa in italiano è [`WPA_kit/GUIDE_IT.html`](WPA_kit/GUIDE_IT.html), inclusa anche nello zip del kit (aprila nel browser dopo averlo estratto).*
+
 A Windows PC that stays on the loading circle for minutes at every start, while the rest of the boot is normal, can have a registry problem: tens or hundreds of thousands of subkeys named `8DEC0AF1-0341-4b93-85CD-72606C2DF94C-7P-n` under `HKLM\SYSTEM\WPA`.
 
 They are left behind by failed KMS activation attempts, typically from an unofficial activator ("KMS reloader") that keeps retrying in the background. At every start Windows locks these keys one by one before it continues, so the start gets slower as they grow. Windows locks them while it runs, so they can only be removed from the Windows Recovery Environment (WinRE).
@@ -16,7 +18,7 @@ This kit finds the cause, removes the activator leftovers, makes backups, tests 
 4. Double-click `C:\WPA_kit\KIT.cmd` and click **Yes** on the UAC prompt. The Assistant opens on the right.
 5. Run step 1, **Analyze**, first: it only reads. If it says there is nothing to clean, you are done.
 
-The full guide is `WPA_kit\GUIDE.html`: the 7 steps, the messages of `clean.cmd` in WinRE, and how to go back if something goes wrong.
+The full guide is `WPA_kit\GUIDE.html` (in Italian: `WPA_kit\GUIDE_IT.html`): the 7 steps, the messages of `clean.cmd` in WinRE, and how to go back if something goes wrong.
 
 ## The 7 steps
 
