@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WPA Cleanup Kit - guide</title>
+<meta name="claude:search" content="Guide to a portable Windows kit that finds an oversized WPA registry key left by KMS activators, removes the activator, makes backups, cleans the keys from the Windows Recovery Environment and finally deletes everything it created. Numbered steps to tick, commands to copy, a table of messages and a way back. Like a maintenance checklist.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, maintenance-manual plain, for non-technical people
+   IDEA: a laminated procedure card, numbered steps to tick off
+   PICTURE: the step list itself, with large commands
+   COLOUR and TYPE: black and white plus one mint field; Space Grotesk for titles, Inter for text
+   LAYOUT: one column, section links on top, message table, way back at the bottom */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0f10);--ink:light-dark(#111214,#eef0f2);--mute:light-dark(#555b61,#a4abb2);--line:light-dark(#e3e6e9,#2a2d31);--mint:light-dark(#b8f5d0,#123d2a);--mintink:light-dark(#0b3b25,#b8f5d0);--warn:light-dark(#fff1c2,#3a2f0a);--bad:light-dark(#ffd6d6,#3d1414);--soft:light-dark(#f4f5f6,#16181a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:780px;margin:0 auto}
+header.band{background:var(--mint);color:var(--mintink)}
+h1{font:700 clamp(30px,6vw,46px)/1.05 'Space Grotesk',Inter,sans-serif;margin:0 0 12px;text-wrap:balance}
+h2{font:700 24px/1.2 'Space Grotesk',Inter,sans-serif;margin:0 0 14px}
+header p{margin:0 0 10px;max-width:62ch}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;white-space:nowrap}
+@media(min-width:900px){.scroll{position:sticky;top:0;z-index:2}}
+html{scroll-padding-top:72px}
+ol.steps{list-style:none;margin:0;padding:0}
+.step{display:grid;grid-template-columns:56px 1fr;gap:14px;padding:18px 0;border-top:1px solid var(--line)}
+.step:first-child{border-top:0}
+.chk{width:44px;height:44px;border:2px solid var(--ink);border-radius:10px;cursor:pointer;display:grid;place-items:center;font:700 20px 'Space Grotesk',sans-serif;background:none;color:var(--ink)}
+.chk[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chk:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #2a7;outline-offset:2px}
+.step.done .body{opacity:.5}
+.body p{margin:0 0 8px}.body ul{margin:4px 0 8px;padding-left:20px}
+.path{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.path span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:15px;white-space:nowrap}
+.cmd{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.cmd code{font:600 clamp(15px,3.6vw,20px)/1.35 ui-monospace,Consolas,monospace;background:#0e0f10;color:#b8f5d0;padding:12px 16px;border-radius:10px;overflow-wrap:anywhere;flex:1 1 280px}
+button.copy{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--ink);background:none;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.note{color:var(--mute);font-size:15px}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--mute);font-size:14px}
+tr.ok td:first-child{background:var(--mint);color:var(--mintink);font-weight:700}
+tr.w td:first-child{background:var(--warn);font-weight:700}
+tr.e td:first-child{background:var(--bad);font-weight:700}
+.soft{background:var(--soft)}
+.soft ol,.soft ul{margin:0;padding-left:22px}.soft li{margin-bottom:8px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}.step{grid-template-columns:48px 1fr}}
+@media(prefers-reduced-motion:no-preference){.chk{transition:background .15s}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header class="band"><div class="wrap">
+<h1>WPA Cleanup Kit: from a 2-minute restart to a few seconds</h1>
+<p>For PCs where an old KMS activator filled the registry key <code>HKLM\SYSTEM\WPA</code> with thousands of entries, so every restart hangs on the loading circle for minutes. The kit finds the problem, removes the activator, makes backups, cleans the keys from the Windows Recovery Environment and finally deletes everything it created.</p>
+<p><b>It does not activate Windows or Office.</b> If a license came from the activator, that product becomes not activated after step 2.</p>
+</div></header>
+<nav class="scroll" aria-label="Sections"><a href="#before">Before you start</a><a href="#steps-s">The 7 steps</a><a href="#messages">Messages in WinRE</a><a href="#back">If something goes wrong</a><a href="#limits">Limits</a></nav>
+
+<section class="band soft" id="before"><div class="wrap">
+<h2>Before you start</h2>
+<ul>
+<li>Copy the <b>WPA_kit</b> folder to the root of a disk of the PC, for example <code>C:\WPA_kit</code>. No spaces in the path, no network drive.</li>
+<li>Received it as <b>WPA_kit.zip</b>? If it came from the internet or a chat, first right-click the zip → Properties → tick <b>Unblock</b> → OK. Then extract it to <code>C:\</code> so that <code>C:\WPA_kit\KIT.cmd</code> exists (not <code>C:\WPA_kit\WPA_kit\…</code>).</li>
+<li>About <b>1 GB</b> of free space is needed on that disk.</li>
+<li>Know the <b>password</b> of your Windows account: WinRE does not accept a PIN.</li>
+<li>If the analysis says <b>BitLocker is ON</b>, get the recovery key first from <b>aka.ms/myrecoverykey</b>, otherwise the disk stays locked in WinRE.</li>
+<li>The WinRE step needs someone <b>at the PC</b>: remote control does not work there.</li>
+</ul>
+</div></section>
+
+<section class="band" id="steps-s"><div class="wrap">
+<h2>The 7 steps</h2>
+<p class="note">Double-click <b>KIT.cmd</b> and approve the UAC prompt: the <b>Assistant</b> opens on the right side of the screen. It shows the steps with flags, explains each one, starts it in a black terminal window and explains every question the terminal asks. You answer in the terminal. Progress is saved: close and reopen whenever you like.</p>
+<ol class="steps" id="steps">
+<li class="step"><button class="chk" aria-pressed="false" aria-label="Step 1 done">1</button><div class="body">
+<p><b>Analyze</b> (read only). Counts the WPA keys, measures how much the WPA keys delayed the last start (Windows writes its start event only after locking every key: the gap is the delay), lists licenses, KMS requests and activator traces, checks BitLocker and WinRE.</p>
+<ul><li>"few keys": the kit is not needed, stop here.</li><li>Activator found: step 2. Nothing found: steps 2 and 3 are marked as not needed.</li></ul>
+</div></li>
+<li class="step"><button class="chk" aria-pressed="false" aria-label="Step 2 done">2</button><div class="body">
+<p><b>Remove KMS activators.</b> For each group (processes, scheduled tasks, services, licensing-service hooks, files, KMS servers, KMS licenses, Defender) the terminal shows what it found and asks <b>Y/N</b>; the Assistant explains what each answer does. Registry keys and tasks are saved in <code>data\backup\kms</code> first.</p>
+<p class="note">On a company PC that activates against the company KMS server, answer N to the KMS licenses.</p>
+</div></li>
+<li class="step"><button class="chk" aria-pressed="false" aria-label="Step 3 done">3</button><div class="body">
+<p><b>Restart and re-check.</b> The Assistant restarts the PC; after you sign in, <b>within 1-2 minutes a UAC prompt appears by itself: click Yes</b>, then it reopens and runs the analysis again. KMS requests since the restart must be 0.</p>
+<p class="note"><b>With many WPA keys this restart is slow:</b> the PC can stay on the loading circle for several minutes. The Assistant tells you how many keys your PC has before restarting. This is normal: do not turn it off and do not press the power button. The WinRE step removes this delay.</p>
+<p class="note"><b>Missed the UAC prompt?</b> Just double-click KIT.cmd: the Assistant continues where it left off.</p>
+</div></li>
+<li class="step"><button class="chk" aria-pressed="false" aria-label="Step 4 done">4</button><div class="body">
+<p><b>Backup and dry run.</b> Restore point "Before WPA cleanup", WPA export, license store copy, full SYSTEM copy, then the cleanup on a COPY. It must end with <b>RESULT=DONE</b>; otherwise do not go to WinRE.</p>
+<p class="note">The terminal then shows "TEST ON A COPY … The real registry was NOT touched": the keys removed there are those of the copy only. With few keys the terminal first asks whether to continue anyway; answer Y only to test the kit.</p>
+</div></li>
+<li class="step"><button class="chk" aria-pressed="false" aria-label="Step 5 done">5</button><div class="body">
+<p><b>Clean in WinRE.</b> Take a photo of the instructions in the Assistant, then click <b>Restart into WinRE now</b> (or Start → Power → hold <b>Shift</b> → Restart). Then:</p>
+<div class="path"><span>Troubleshoot</span><span>Advanced options</span><span>Command Prompt</span></div>
+<p>Find the kit (drive letters change in WinRE):</p>
+<div class="cmd"><code id="c1">for %d in (C D E F G H I J K L) do @if exist %d:\WPA_kit\clean.cmd echo FOUND on %d:</code><button class="copy" data-c="c1">Copy</button></div>
+<p>Run it with the letter found, for example C:</p>
+<div class="cmd"><code id="c2">C:\WPA_kit\clean.cmd</code><button class="copy" data-c="c2">Copy</button></div>
+<p class="note">Wait for the box of asterisks, check the table below, then type <code>exit</code> → <b>Continue</b>.</p>
+</div></li>
+<li class="step"><button class="chk" aria-pressed="false" aria-label="Step 6 done">6</button><div class="body">
+<p><b>Verify.</b> After you sign in, <b>within 1-2 minutes a UAC prompt appears by itself: click Yes</b>. The Assistant reopens, reads the WinRE result and runs the check by itself: keys almost zero, WPA delay at start 0 s (the minutes spent in WinRE are not counted), license state, no KMS requests.</p>
+<p class="note"><b>Missed the UAC prompt?</b> Just double-click KIT.cmd: the Assistant continues where it left off.</p>
+<p class="note">If Windows is not activated: Settings → System → Activation → Change product key.</p>
+</div></li>
+<li class="step"><button class="chk" aria-pressed="false" aria-label="Step 7 done">7</button><div class="body">
+<p><b>Final cleanup,</b> after a few days without problems. Run Verify again first. Type <b>DELETE</b> to remove backups, copies and reports; you can keep the reports in Documents\WPA_reports and delete the kit too. Answer <b>N</b> to "Delete the kit too" if you want to use it on another PC. When you close the terminal the Assistant says "Final cleanup done" and closes.</p>
+</div></li>
+</ol>
+<button class="copy" id="reset" style="margin-top:20px">Clear the ticks</button>
+</div></section>
+
+<section class="band" id="messages"><div class="wrap">
+<h2>Messages of clean.cmd in WinRE</h2>
+<table class="stack">
+<thead><tr><th>Message</th><th>What happened</th><th>What to do</th></tr></thead>
+<tbody>
+<tr class="ok"><td>DONE</td><td>Keys removed, registry closed.</td><td>exit → Continue.</td></tr>
+<tr class="ok"><td>NOTHING TO DO</td><td>No keys to remove.</td><td>exit → Continue.</td></tr>
+<tr class="w"><td>The system cannot find the path</td><td>Wrong drive letter.</td><td>Use the "for %d…" command above.</td></tr>
+<tr class="w"><td>found 2 disks with Windows</td><td>The PC has more than one Windows (e.g. an old install) and the kit is not on one of them. When the kit is on the Windows disk, clean.cmd picks that one by itself.</td><td>Run again with the letter where "FOUND" appeared, e.g. <code>G:\WPA_kit\clean.cmd G:</code></td></tr>
+<tr class="w"><td>reg unload failed</td><td>Cleanup done, registry left open.</td><td>Type <code>reg unload HKLM\WPACLEAN</code>, Enter, then exit.</td></tr>
+<tr class="e"><td>no Windows disk found</td><td>Usually BitLocker: the disk is locked. Nothing changed.</td><td>exit → Continue. Get the recovery key.</td></tr>
+<tr class="e"><td>this disk does not belong to the PC of the backup</td><td>The kit was copied from another PC without redoing the backup. Nothing changed.</td><td>exit → Continue, run the backup step on this PC.</td></tr>
+<tr class="e"><td>data\backup… is missing</td><td>The backup step was not done. Nothing changed.</td><td>exit → Continue, run the backup step.</td></tr>
+<tr class="e"><td>ERROR after "Opening the registry"</td><td>The final check does not add up.</td><td>Take a photo, exit → Continue. If Windows does not start, see below.</td></tr>
+</tbody>
+</table>
+<p class="note">Every run is written to <code>WPA_kit\data\reports\winre_log.txt</code>.</p>
+</div></section>
+
+<section class="band soft" id="back"><div class="wrap">
+<h2>If something goes wrong</h2>
+<ol>
+<li><b>Windows does not start:</b> after 2-3 failed starts Automatic Repair opens → Advanced options → Troubleshoot → Advanced options → <b>System Restore</b> → restore point <b>"Before WPA cleanup"</b>.</li>
+<li><b>Windows starts but licensing shows errors:</b> <code>data\backup</code> holds the WPA export, the license store and the full SYSTEM copy. Do not run the final cleanup; ask for help with the reports.</li>
+<li><b>Something removed by mistake in step 2:</b> tasks and registry keys are in <code>data\backup\kms</code> (double-click a .reg file to put it back).</li>
+</ol>
+</div></section>
+
+<section class="band" id="limits"><div class="wrap">
+<h2>Limits</h2>
+<ul>
+<li>It removes only the WPA subkeys starting with <code>8DEC0AF1-0341-4b93-85CD-72606C2DF94C-</code>. The WPA key itself stays.</li>
+<li>Deleting them is not a method supported by Microsoft: use it on PCs where the slow restart is proven, with the backups made.</li>
+<li>Activators are recognized by known names (KMSpico, KMSAuto, AAct, KMS_VL_ALL, Ohook and similar). An unknown one shows up as KMS requests that continue after step 2.</li>
+<li>Run the kit from KIT.cmd (or an administrator terminal), not from another app that elevates it for you.</li>
+<li>The kit activates nothing.</li>
+</ul>
+</div></section>
+
+<script>{
+const K='wpa-kit-ticks';let s={};try{s=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+const steps=[...document.querySelectorAll('#steps .step')];
+const paint=()=>steps.forEach((li,i)=>{const on=!!s[i];li.classList.toggle('done',on);li.querySelector('.chk').setAttribute('aria-pressed',on)});
+steps.forEach((li,i)=>li.querySelector('.chk').addEventListener('click',()=>{s[i]=!s[i];try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}paint()}));
+document.getElementById('reset').addEventListener('click',()=>{s={};try{localStorage.removeItem(K)}catch(e){}paint()});
+document.querySelectorAll('button[data-c]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById(b.dataset.c).textContent);b.textContent='Copied'}catch(e){b.textContent='Copy by hand'}setTimeout(()=>b.textContent='Copy',1500)}));
+paint();
+}</script>
+</body>
+</html>
