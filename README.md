@@ -13,7 +13,7 @@ This kit finds the cause, removes the activator leftovers, makes backups, tests 
 ## How to use it
 
 1. Download **[WPA_kit.zip](../../releases/latest/download/WPA_kit.zip)** (latest release; it is under **Assets** on the [Releases](../../releases) page).
-   Not "Source code (zip)" and not the green **Code → Download ZIP** button: those give a file named `wpa-kit-…zip` with the kit one folder deeper. If you got one of those, extract it and copy the `WPA_kit` folder inside it to `C:\`, then go on from step 4.
+   Not "Source code (zip)" and not the green **Code → Download ZIP** button: those give a file named `wpa-cleanup-kit-slow-boot-…zip` with the kit one folder deeper. If you got one of those, extract it and copy the `WPA_kit` folder inside it to `C:\`, then go on from step 4.
 2. Right-click the zip → Properties → tick **Unblock** → OK.
 3. Extract it to `C:\` so that `C:\WPA_kit\KIT.cmd` exists (the path must have no spaces).
 4. Double-click `C:\WPA_kit\KIT.cmd` and click **Yes** on the UAC prompt. The Assistant opens on the right.
